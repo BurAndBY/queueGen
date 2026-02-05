@@ -38,7 +38,7 @@ const AppContent: React.FC = () => {
   }, [originalCanvasSize, displayCanvasSize]);
 
   return (
-    <div style={{ display: 'grid', gridTemplateRows: '60px 1fr', height: '100vh', width: '100vw', margin: 0, padding: 0 }}>
+    <div style={{ display: 'grid', gridTemplateRows: '60px 1fr', height: '100vh', width: '100vw', margin: 0, padding: 0, backgroundColor: '#0b0e11', color: '#e7e7e7' }}>
       <Toolbar />
       <div style={{ display: 'flex', flex: 1 }}>
         <Sidebar />
@@ -48,10 +48,11 @@ const AppContent: React.FC = () => {
               position: 'relative',
               width: originalCanvasSize.width,
               height: originalCanvasSize.height,
-              border: backgroundImage ? 'none' : '1px solid #414868', // Conditional border
+              border: backgroundImage ? 'none' : '1px solid #2a2f36', // Conditional border
               transform: `scale(${scale})`,
               transformOrigin: 'center top',
               marginTop: '10px',
+              boxShadow: '0 6px 18px rgba(0,0,0,0.35)',
             }}
           >
             <Canvas scale={scale} />

@@ -1,11 +1,27 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import type { Layout, Group, GridGroup, PositionsGroup } from '../types';
+import type { Layout, Group, GridGroup, PositionsGroup, LockImage, SoundMapping, SoundAsset } from '../types';
 
 interface SceneContextType {
   layout: Layout;
   setLayout: React.Dispatch<React.SetStateAction<Layout>>;
   backgroundImage: string | null;
   setBackgroundImage: React.Dispatch<React.SetStateAction<string | null>>;
+  overlayImage: string | null;
+  setOverlayImage: React.Dispatch<React.SetStateAction<string | null>>;
+  instanceBackgroundImage: string | null;
+  setInstanceBackgroundImage: React.Dispatch<React.SetStateAction<string | null>>;
+  lockImages: LockImage[];
+  setLockImages: React.Dispatch<React.SetStateAction<LockImage[]>>;
+  soundMapping: SoundMapping;
+  setSoundMapping: React.Dispatch<React.SetStateAction<SoundMapping>>;
+  soundAssets: SoundAsset[];
+  setSoundAssets: React.Dispatch<React.SetStateAction<SoundAsset[]>>;
+  packName: string;
+  setPackName: React.Dispatch<React.SetStateAction<string>>;
+  packDescription: string;
+  setPackDescription: React.Dispatch<React.SetStateAction<string>>;
+  packIcon: string | null;
+  setPackIcon: React.Dispatch<React.SetStateAction<string | null>>;
   updateGroup: (groupType: 'main' | 'locked' | 'preparing', id: string | undefined, newGroup: Partial<Group>) => void;
   updateGroupPosition: (groupType: 'main' | 'locked' | 'preparing', groupId: string | undefined, positionIndex: number, newPosition: { x?: number; y?: number; width?: number; height?: number }) => void;
   deleteGroup: (groupType: 'main' | 'locked' | 'preparing', id: string | undefined) => void;
@@ -30,6 +46,21 @@ export const useScene = () => {
 export const SceneProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [layout, setLayout] = useState<Layout>({});
   const [backgroundImage, setBackgroundImage] = useState<string | null>(null);
+  const [overlayImage, setOverlayImage] = useState<string | null>(null);
+  const [instanceBackgroundImage, setInstanceBackgroundImage] = useState<string | null>(null);
+  const [lockImages, setLockImages] = useState<LockImage[]>([]);
+  const [soundMapping, setSoundMapping] = useState<SoundMapping>({
+    play_instance: [],
+    reset_all: [],
+    reset_column: [],
+    reset_row: [],
+    start_benchmark: [],
+    finish_benchmark: [],
+  });
+  const [soundAssets, setSoundAssets] = useState<SoundAsset[]>([]);
+  const [packName, setPackName] = useState('seedqueue-resource-pack');
+  const [packDescription, setPackDescription] = useState('SeedQueue Wall Resource Pack');
+  const [packIcon, setPackIcon] = useState<string | null>(null);
   const [originalCanvasSize, setOriginalCanvasSize] = useState({ width: 1920, height: 1080 });
   const [displayCanvasSize, setDisplayCanvasSize] = useState({ width: 0, height: 0 });
   const [selectedGroup, setSelectedGroup] = useState<{ groupType: 'main' | 'locked' | 'preparing'; id: string } | null>(null);
@@ -50,7 +81,7 @@ export const SceneProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setLayout(prevLayout => {
       const newLayout = { ...prevLayout };
       const newId = `group-${Date.now()}`;
-      const newGroupBase = { id: newId, type: 'grid', rows: 0, columns: 0, x: 100, y: 100, width: 400, height: 300 };
+      const newGroupBase = { id: newId, type: 'grid', rows: 1, columns: 1, x: 100, y: 100, width: 400, height: 300 };
 
       if (groupType === 'main' && !newLayout.main) {
         newLayout.main = newGroupBase as GridGroup;
@@ -76,6 +107,9 @@ export const SceneProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
       if (typeof processedGroup.height === 'string') {
         processedGroup.height = parseFloat(processedGroup.height);
+      }
+      if (typeof processedGroup.padding === 'string') {
+        processedGroup.padding = parseFloat(processedGroup.padding);
       }
 
       if (groupType === 'main' && newLayout.main?.id === id) {
@@ -139,7 +173,7 @@ export const SceneProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   return (
-    <SceneContext.Provider value={{ layout, setLayout, backgroundImage, setBackgroundImage, addGroup, updateGroup, updateGroupPosition, deleteGroup, originalCanvasSize, setOriginalCanvasSize, displayCanvasSize, selectedGroup, setSelectedGroup }}>
+    <SceneContext.Provider value={{ layout, setLayout, backgroundImage, setBackgroundImage, overlayImage, setOverlayImage, instanceBackgroundImage, setInstanceBackgroundImage, lockImages, setLockImages, soundMapping, setSoundMapping, soundAssets, setSoundAssets, packName, setPackName, packDescription, setPackDescription, packIcon, setPackIcon, addGroup, updateGroup, updateGroupPosition, deleteGroup, originalCanvasSize, setOriginalCanvasSize, displayCanvasSize, selectedGroup, setSelectedGroup }}>
       {children}
     </SceneContext.Provider>
   );

@@ -1,10 +1,11 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
   font-weight: 400;
 
-  color: #c0caf5; /* fg */
-  background-color: #24283b; /* bg */
+  color: #e7e7e7;
+  background-color: #0b0e11;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -16,17 +17,121 @@ body, html {
   margin: 0;
   padding: 0;
   overflow: hidden;
+  background-color: #0b0e11;
+  color: #e7e7e7;
 }
 
 button {
-  background-color: #414868; /* a darker blue */
-  color: #c0caf5;
-  border: 1px solid #7aa2f7; /* blue */
-  border-radius: 5px;
-  padding: 0.5rem 1rem;
+  background-color: #1a1f25;
+  color: #e7e7e7;
+  border: 1px solid #2a2f36;
+  border-radius: 6px;
+  padding: 4px 8px;
   cursor: pointer;
 }
 
 button:hover {
-  background-color: #565f89; /* a lighter blue */
+  background-color: #232a32;
+}
+
+input,
+select,
+textarea {
+  background-color: #0b0e11;
+  color: #e7e7e7;
+  border: 1px solid #2a2f36;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font: inherit;
+}
+
+input[type="checkbox"] {
+  width: auto;
+  padding: 0;
+  accent-color: #1a1f25;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #e7e7e7;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+#mcsr-seed-panel {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 2147483647;
+  width: 320px;
+  background: #101316;
+  color: #e7e7e7;
+  border: 1px solid #2a2f36;
+  border-radius: 10px;
+  padding: 12px;
+  font: 12px/1.4 "Segoe UI", Tahoma, sans-serif;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+#mcsr-seed-panel .mcsr-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+#mcsr-seed-panel .mcsr-title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+#mcsr-seed-panel .mcsr-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+#mcsr-seed-panel .mcsr-kv {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px;
+  margin: 4px 0;
+  align-items: baseline;
+}
+
+#mcsr-seed-panel label {
+  color: #9aa4b2;
+}
+
+#mcsr-seed-panel input {
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid #2a2f36;
+  background: #0b0e11;
+  color: #e7e7e7;
+}
+
+#mcsr-seed-panel button {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #2a2f36;
+  background: #1a1f25;
+  color: #e7e7e7;
+  cursor: pointer;
+}
+
+#mcsr-seed-panel .mcsr-list {
+  margin: 4px 0 0 0;
+  padding-left: 16px;
+}
+
+#mcsr-seed-panel .mcsr-status {
+  color: #c7d2e0;
+  font-style: italic;
 }
