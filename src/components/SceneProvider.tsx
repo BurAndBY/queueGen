@@ -108,7 +108,7 @@ export const SceneProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (typeof processedGroup.height === 'string') {
         processedGroup.height = parseFloat(processedGroup.height);
       }
-      if (typeof processedGroup.padding === 'string') {
+      if ('padding' in processedGroup && typeof processedGroup.padding === 'string') {
         processedGroup.padding = parseFloat(processedGroup.padding);
       }
 

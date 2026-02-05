@@ -253,7 +253,7 @@ export const Sidebar: React.FC = () => {
     reader.readAsDataURL(file);
   };
 
-  const handlePackIconDrop = (event: React.DragEvent<HTMLDivElement>) => {
+  const handlePackIconDrop = (event: React.DragEvent<HTMLButtonElement>) => {
     event.preventDefault();
     const file = event.dataTransfer.files?.[0];
     if (file) {
